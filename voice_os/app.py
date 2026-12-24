@@ -36,14 +36,14 @@ class VoiceOSController:
 
     def __init__(self, qt_app: Any) -> None:
         from PyQt6.QtCore import QObject, pyqtSignal
-        from PyQt6.QtWidgets import QInputDialog, QMessageBox
+        from PyQt6.QtWidgets import QMessageBox
 
         from ui.agent_dialog import AgentRegistryDialog
-        from ui.orb_overlay import FloatingOrbOverlay
+        from ui.orb_overlay import FloatingOrbOverlay, PromptPopupDialog
         from ui.tray import VoiceOSTray
 
         self.qt_app = qt_app
-        self._QInputDialog = QInputDialog
+        self._PromptPopupDialog = PromptPopupDialog
         self._QMessageBox = QMessageBox
         self._AgentRegistryDialog = AgentRegistryDialog
 
@@ -79,7 +79,7 @@ class VoiceOSController:
         )
 
         self.overlay = FloatingOrbOverlay()
-        self.overlay.move(28, 28)
+        self.overlay.move_to_top_center(margin_top=16)
         self.overlay.clicked.connect(lambda with_screen: self.prompt_active_agent(with_screen))
         self.overlay.double_clicked.connect(self.toggle_dictation)
         self.overlay.show()
@@ -206,9 +206,13 @@ class VoiceOSController:
         self.prompt_active_agent(with_screenshot=False)
 
     def prompt_active_agent(self, with_screenshot: bool = False) -> None:
-        title = f"{self.active_agent.name} ({self.active_agent.domain})"
-        label = "Question (+ on-demand screenshot):" if with_screenshot else "Ask agent:"
-        text, ok = self._QInputDialog.getText(None, title, label)
+        text, ok = self._PromptPopupDialog.ask(
+            agent_name=self.active_agent.name,
+            agent_domain=self.active_agent.domain,
+            accent_hex=self.active_agent.accent_color,
+            with_screenshot=with_screenshot,
+            anchor_widget=self.overlay,
+        )
         if not ok or not text.strip():
             return
         threading.Thread(

@@ -147,34 +147,98 @@ export function OverviewView({registry, fileCount, onNavigate, onDownloadZip}: O
           </div>
         </div>
 
-        {/* Interactive Floating Orb State Preview */}
+        {/* Interactive Dynamic Island Pill HUD Preview */}
         <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-xl p-8 flex flex-col justify-between text-slate-100">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-white">Floating Orb Preview</h2>
+              <h2 className="text-base font-semibold text-white">Dynamic Island HUD Preview</h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Simulates the PyQt6 frameless overlay colors and states
+                Top-center frameless pill + anchored prompt popup
               </p>
             </div>
-            <span className="font-mono text-xs text-slate-400 tabular-nums">164 x 96 px</span>
+            <span className="font-mono text-xs text-slate-400 tabular-nums">280 x 62 px</span>
           </div>
 
-          <div className="my-6 flex flex-col items-center justify-center rounded-lg bg-slate-950/70 border border-slate-800 py-8">
-            <div className="relative flex items-center justify-center w-16 h-16">
+          <div className="my-6 flex flex-col items-center justify-start gap-3 rounded-lg bg-slate-950/80 border border-slate-800 px-4 py-6">
+            {/* Horizontal dark-glass pill */}
+            <div
+              className="w-[280px] h-[62px] rounded-full px-3 flex items-center gap-3 transition-colors duration-200"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(30,41,59,0.92) 0%, rgba(15,23,42,0.95) 60%, rgba(9,13,24,0.97) 100%)',
+                border: `1.5px solid ${orbColor}`,
+                boxShadow: `0 0 18px ${orbColor}44, inset 0 1px 0 rgba(255,255,255,0.12)`,
+              }}
+            >
               <div
-                className="absolute inset-0 rounded-full transition-colors duration-200"
-                style={{backgroundColor: orbColor, opacity: 0.22}}
-              />
-              <div
-                className="relative w-12 h-12 rounded-full border-2 border-white/80 flex items-center justify-center text-lg font-bold text-white transition-colors duration-200"
-                style={{backgroundColor: orbColor}}
+                className="w-10 h-10 rounded-full shrink-0 border border-white/75 flex items-center justify-center text-sm font-bold text-white transition-colors duration-200"
+                style={{
+                  backgroundColor: orbColor,
+                  boxShadow: `0 0 14px ${orbColor}88`,
+                }}
               >
                 {orbGlyph}
               </div>
+              <div className="min-w-0 flex-1">
+                <div className="text-sm font-bold text-slate-50 leading-tight truncate">
+                  {orbTitle}
+                </div>
+                <div
+                  className="text-xs font-medium leading-tight tabular-nums truncate mt-0.5"
+                  style={{
+                    color:
+                      mode === 'cooldown' || mode === 'fallback'
+                        ? '#FDE68A'
+                        : mode === 'dictation'
+                          ? '#86EFAC'
+                          : '#CBD5E1',
+                  }}
+                >
+                  {orbSubtitle}
+                </div>
+              </div>
+              <span
+                className="w-2 h-2 rounded-full shrink-0 mr-1.5"
+                style={{backgroundColor: orbColor}}
+                aria-hidden="true"
+              />
             </div>
-            <div className="mt-3 w-40 rounded-lg bg-slate-900 border border-white/15 px-3 py-1.5 text-center">
-              <div className="text-xs font-semibold text-white truncate">{orbTitle}</div>
-              <div className="text-[11px] text-slate-300 tabular-nums truncate">{orbSubtitle}</div>
+
+            {/* Anchored dark-glass prompt popup preview */}
+            <div
+              className="w-full max-w-[340px] rounded-2xl p-3 space-y-2.5"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(30,41,59,0.94) 0%, rgba(15,23,42,0.97) 100%)',
+                border: `1px solid ${orbColor}99`,
+              }}
+            >
+              <div className="flex items-center justify-between gap-2 text-[11px]">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <span
+                    className="w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-bold text-white shrink-0"
+                    style={{backgroundColor: orbColor}}
+                  >
+                    {orbGlyph}
+                  </span>
+                  <span className="font-semibold text-slate-100 truncate">{orbTitle}</span>
+                  {mode === 'agent' && activeAgent?.domain && (
+                    <span className="text-slate-400 truncate">· {activeAgent.domain}</span>
+                  )}
+                </div>
+                <span className="text-slate-400 font-mono text-[10px] shrink-0">Esc</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="flex-1 rounded-lg bg-slate-950/85 border border-slate-700/70 px-3 py-1.5 text-xs text-slate-400 truncate">
+                  Ask {orbTitle}...
+                </div>
+                <span
+                  className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white shrink-0"
+                  style={{backgroundColor: orbColor}}
+                >
+                  Ask
+                </span>
+              </div>
             </div>
           </div>
 
