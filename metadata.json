@@ -1,0 +1,6 @@
+{
+  "name": "Voice OS — Windows Desktop Bundle Studio",
+  "description": "Native Windows Python Voice OS source bundle (E:\\voice_os\\) with multi-agent registry editor, Gemini free-tier guardrails, OpenWhispr dictation pipeline, and Windows setup instructions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

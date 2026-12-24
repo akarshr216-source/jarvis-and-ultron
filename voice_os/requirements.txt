@@ -1,0 +1,29 @@
+# Core Windows desktop dependencies for Voice OS (E:\voice_os\)
+PyQt6>=6.7.0
+google-genai>=2.4.0
+mss>=9.0.1
+pillow>=10.4.0
+sounddevice>=0.4.7
+pyperclip>=1.9.0
+keyboard>=0.13.5
+edge-tts>=6.1.12
+pygame>=2.6.0
+pyttsx3>=2.90
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.9.0
+
+# --- Optional local dictation fallbacks ---
+# NOTE: PyPI does NOT have an official "openwhisper" package.
+# Primary dictation uses the OpenWhispr desktop app + CLI:
+#   npm install -g @openwhispr/cli
+#   (repo: https://github.com/OpenWhispr/openwhispr)
+#
+# Fallback 1: faster-whisper (uses ctranslate2).
+# WARNING: On Python 3.15 Windows, ctranslate2 prebuilt wheels may be unavailable.
+# If pip fails to find a wheel, create the venv with Python 3.12 instead.
+# Uncomment to install:
+# faster-whisper>=1.0.3
+#
+# Fallback 2: SpeechRecognition (offline Sphinx requires pocketsphinx too)
+# SpeechRecognition>=3.10.4
